@@ -1,7 +1,7 @@
 import streamlit as st
 from components.sidebar import sidebar_custom
 
-st.set_page_config('Chat-bot', layout='wide')
+st.set_page_config('Chat-bot', layout='wide', page_icon='🤖')
 
 def main():
     st.title('Chat-bot Streamlit Ollama', text_alignment='center')
