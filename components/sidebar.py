@@ -2,21 +2,23 @@ import streamlit as st
 from PIL import Image
 import uuid
 
-# Inicializacion de session_state
-if "conversations" not in st.session_state:
-    st.session_state.conversations = {}
-    
-    # Crear primera conversacion
-    first_id = str(uuid.uuid4())
-    st.session_state.conversations[first_id] = {
-        'title': 'Nueva conversacion',
-        'messages': []
-    }
-    st.session_state.current_coversation_id = first_id
+
+def init_session_state():
+    # Inicializacion de session_state
+    if "conversations" not in st.session_state:
+        st.session_state.conversations = {}
+        
+        # Crear primera conversacion
+        first_id = str(uuid.uuid4())
+        st.session_state.conversations[first_id] = {
+            'title': 'Nueva conversacion',
+            'messages': []
+        }
+        st.session_state.current_conversation_id = first_id
 
 
-if "current_conversation_id" not in st.session_state:
-    st.session_state.current_conversation_id = list(st.session_state.conversations.keys())[0]
+    if "current_conversation_id" not in st.session_state:
+        st.session_state.current_conversation_id = list(st.session_state.conversations.keys())[0]
 
 # Funcion para cambiar de conversasion
 def switch_conversation(conv_id):
@@ -25,7 +27,7 @@ def switch_conversation(conv_id):
 # Funcion para crear nueva conversacion
 def create_new_conversation():
     new_id = str(uuid.uuid4())
-    st.session_state.conversation[new_id] = {
+    st.session_state.conversations[new_id] = {
         'title': 'Nueva conversacion', 
         'messages': []
     }
@@ -44,8 +46,17 @@ def update_conversation_title():
 
 # Sidebar de la interfaz
 def sidebar_custom():
-    logo = Image.open('assets/logos/deepseek-color1.png')
-    st.logo(image=logo, size='large')
+    # Llamar al session_state
+    init_session_state()
+    
+    # Logo del sidebar 
+    try:
+        logo = Image.open('assets/logos/deepseek-color1.png')
+        st.logo(image=logo, size='large')
+    except FileNotFoundError as e:
+        st.warning('Logo no encontrado')
+    
+    # Iniciando el evento del sidebar
     with st.sidebar:
         # Boton de nueva conversacion
         if st.button('Nueva conversacion', use_container_width=True, type='primary'):
@@ -54,8 +65,7 @@ def sidebar_custom():
         
         # Listar conversaciones ordenadas por fecha (mas reciente arriba)
         sorted_convs = sorted(
-            st.session_state.conversations.items(), 
-            key=lambda x: x[1]['created_at'], 
+            st.session_state.conversations.items(),  
             reverse=True
         )
 
