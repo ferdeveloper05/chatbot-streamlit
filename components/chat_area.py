@@ -1,5 +1,6 @@
 import streamlit as st 
 from components.sidebar import update_conversation_title, init_session_state
+from services.call_api import ask_api
 
 
 def chat_container():
@@ -31,7 +32,8 @@ def chat_container():
         
         # Simular respuesta del asistente (aquí conectarías tu LLM)
         with st.chat_message("assistant"):
-            response = f"Respuesta a: {prompt}"  # Reemplazar con llamada real a tu modelo
+            response = ask_api(prompt)
+            #response = f"Respuesta a: {prompt}"  # Reemplazar con llamada real a tu modelo
             st.markdown(response)
             
             # Agregar respuesta al historial

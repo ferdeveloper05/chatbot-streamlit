@@ -29,4 +29,4 @@ def ask_api(text: str):
         data = response.json()
         return data.get('respuesta')
 
-print(ask_api('Que significa la serie de Fourier'))
+#print(ask_api('Que significa la serie de Fourier'))
